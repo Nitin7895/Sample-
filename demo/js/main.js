@@ -59,19 +59,6 @@
     new IntersectionObserver((entries) => entries.forEach((e) => mbar.classList.toggle('is-hidden', e.isIntersecting)), { threshold: 0.05 }).observe(book);
   }
 
-  /* ---------- Room photo switcher ---------- */
-  $$('.room').forEach((room) => {
-    const main = $('[data-room-main]', room);
-    const thumbs = $$('.room__thumb', room);
-    thumbs.forEach((t) => t.addEventListener('click', () => {
-      if (t.getAttribute('aria-current') === 'true') return;
-      thumbs.forEach((x) => x.removeAttribute('aria-current'));
-      t.setAttribute('aria-current', 'true');
-      main.classList.add('is-swapping');
-      setTimeout(() => { main.src = t.dataset.src; main.alt = t.dataset.alt; main.classList.remove('is-swapping'); }, reduce ? 0 : 400);
-    }));
-  });
-
   /* ---------- FAQ accordion ---------- */
   $$('.faq__q').forEach((btn) => btn.addEventListener('click', () => {
     btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
@@ -313,7 +300,8 @@
     idx = (i + list.length) % list.length;
     const t = list[idx]; const im = $('img', t);
     const swap = () => {
-      lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; lbCap.textContent = t.dataset.caption || '';
+      lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
+      lbImg.style.maxWidth = `min(100%, ${Math.round(im.naturalWidth * 1.6)}px)`; lbImg.style.maxHeight = `min(100%, ${Math.round(im.naturalHeight * 1.6)}px)`; lbCap.textContent = t.dataset.caption || '';
       lbCount.textContent = `${idx + 1} / ${list.length}`; lbImg.classList.remove('is-swap');
     };
     if (instant || reduce) swap(); else { lbImg.classList.add('is-swap'); setTimeout(swap, 280); }
