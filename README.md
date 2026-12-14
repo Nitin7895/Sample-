@@ -20,8 +20,8 @@ All come from frames of `assets/trw_ads_1.mp4`. Files are saved at their **true 
 | curtain.webp | 320x310 | Gallery | Small, shown at about 1.1x |
 | mirrors.webp, ball.webp, mirror2.webp, seat.webp | 910x400, 400x300, 440x410, 540x270 | Gallery only | OK |
 | facade.webp | 439x246 | Gallery (small tile, darker overlay) | Medium, replace |
-| vip1-main.webp, vip1-bar.webp | 176x173 | VIP I, two 4:3 crops, max 211 px wide (1.2x) | **Low, replace** |
-| vip2-sauna.webp | 322x142 | VIP II main (capped at its native 322 px width) | **Low, replace** |
+| vip1-main.webp, vip1-bar.webp | 176x173 | VIP I, two near-square crops, max 211 px wide each (1.2x) | **Low, replace** |
+| vip2-sauna.webp | 322x142 | VIP II 2x2 mosaic (max 1.2x) | **Low, replace** |
 | vip2-tub.webp, vip2-tv.webp | 197x142, 197x139 | VIP II thumbnails | **Low, replace** |
 | vip2-red.webp | 322x139 | VIP II thumbnail | **Low, replace** |
 
