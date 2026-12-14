@@ -10,7 +10,7 @@ with sync_playwright() as p:
         pg.add_style_tag(content='.js .reveal{opacity:1!important;transform:none!important;transition:none!important}')
         pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")
         pg.evaluate("async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,50))}window.scrollTo(0,0)}"); pg.wait_for_timeout(1200)
-        bad=[x for x in pg.evaluate(JS) if x['scale']>1.6]
+        bad=[x for x in pg.evaluate(JS) if x['scale']>(1.2 if ('vip' in x['src'] or 'facade' in x['src']) else 1.6)]
         print(w,'scrollW',pg.evaluate('document.documentElement.scrollWidth'),'errors',errs,'OVER 1.6x:',bad)
         for sel,name in (('#meist','about'),('#privaatruumid','rooms'),('#galerii','gallery')):
             el=pg.query_selector(sel); el.screenshot(path=f'{OUT}{name}-{w}.png')
